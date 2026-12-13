@@ -44,7 +44,13 @@ export SPRING_DATASOURCE_USERNAME=todo_user
 export SPRING_DATASOURCE_PASSWORD='your-local-password'
 ```
 
-On Windows PowerShell, use `$env:VARIABLE_NAME = 'value'` instead of `export`.
+For Windows PowerShell, set the same variables in the terminal where you will run Maven:
+
+```powershell
+$env:SPRING_DATASOURCE_URL = 'jdbc:postgresql://localhost:5432/todo'
+$env:SPRING_DATASOURCE_USERNAME = 'todo_user'
+$env:SPRING_DATASOURCE_PASSWORD = 'your-local-password'
+```
 
 ### Run the application
 
@@ -64,3 +70,12 @@ mvn clean package
 Keep PostgreSQL available when running tests that initialize the application context. The default build uses Java 17 and Spring Boot 3.3.1.
 
 These settings are intended for local development; review database migrations, SQL logging and credential management before deploying.
+
+### Troubleshooting local startup
+
+- **Connection refused:** confirm PostgreSQL is running and listening on the host and port in the JDBC URL.
+- **Database does not exist:** create the database named in the JDBC URL before starting the application.
+- **Authentication failed:** check that the database role and password match the environment variables in the current terminal.
+- **Port 5000 already in use:** stop the conflicting process or set `SERVER_PORT` to a free port before running Maven (then open that port in your browser).
+
+Do not include database passwords in screenshots, logs, or issue reports.
